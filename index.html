@@ -3,63 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#04140f">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d222a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Serpent Board">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Habits">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<title>The Serpent's Habit Board</title>
+<title>My Habit Board</title>
+<meta name="claude:search" content="A daily habit tracker based on a personal health whiteboard. Tick off medication, exercise, screen limits, sleep, water, fruit and veg, and social activities, with a progress ring, streak and a 7-day grid. Styled like a handwritten whiteboard.">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#04140f;--panel:#0a241b;--ink:#e8f1ec;--mut:#8fb0a2;--line:#1a4a39;--acc:#2fc58a}
+:root{--bg:#eef0ec;--panel:#fff;--ink:#1d2230;--mut:#667085;--line:#dfe3da;--frame:#c9a36b;
+--med:#e5534b;--act:#2fae66;--str:#8b6be0;--soc:#3b8be8;--slp:#5a6bd8;--diet:#e8962e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--panel:#1d222a;--ink:#eef1f6;--mut:#9aa4b5;--line:#2c3440;--frame:#8a6a3c}}
+:root[data-theme="dark"]{--bg:#14171c;--panel:#1d222a;--ink:#eef1f6;--mut:#9aa4b5;--line:#2c3440;--frame:#8a6a3c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--ink);font-family:Jost,system-ui,sans-serif}
-body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
-header{padding:12px 18px 8px;text-align:center;border-bottom:1px solid var(--line);background:var(--bg)}
-h1{font:700 27px/1.1 'Cormorant Garamond',Georgia,serif;margin:0}
-header p{margin:3px 0 0;color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-main{flex:1;min-height:0;position:relative}
-.panel{position:absolute;inset:0;display:none}
-.panel.active{display:block}
-iframe{width:100%;height:100%;border:0;background:var(--bg)}
-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#071b14;border-top:1px solid var(--line)}
-nav button{border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--mut);padding:10px 8px;font:600 15px Jost,system-ui,sans-serif}
-nav button[aria-selected="true"]{background:#103b2b;border-color:var(--acc);color:#e8f1ec}
-nav span{display:block;font-size:19px;line-height:1.1;margin-bottom:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 Nunito,system-ui,sans-serif}
+h1,h2,.hw{font-family:Kalam,'Comic Sans MS',cursive;margin:0}
+main{max-width:560px;margin:0 auto;padding:16px 14px 60px}
+.board{background:var(--panel);border:7px solid var(--frame);border-radius:10px;padding:16px;margin-bottom:14px}
+.motto{font:700 21px/1.25 Kalam,cursive;text-align:center;margin:0 0 4px}
+.sub{color:var(--mut);font-size:14px}
+.top{display:flex;align-items:center;gap:16px}
+.ring{position:relative;flex:none;width:96px;height:96px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .b{stroke:var(--line)}.ring .f{stroke:var(--act);stroke-linecap:round;transition:stroke-dashoffset .4s}
+.ring .p{position:absolute;inset:0;display:grid;place-items:center;font:700 26px Kalam,cursive}
+.top .m{flex:1}
+.top h1{font-size:26px;font-weight:700}
+.nav{display:flex;align-items:center;gap:8px;margin-top:6px}
+button{font:inherit;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:2px solid var(--soc);outline-offset:2px}
+.nb{background:none;border:1px solid var(--line);border-radius:8px;width:34px;height:34px;font-size:18px}
+.nb:disabled{opacity:.35;cursor:default}
+.stats{display:flex;gap:10px;margin-top:12px}
+.stat{flex:1;border:1px dashed var(--line);border-radius:10px;padding:6px 10px}
+.stat b{display:block;font:700 22px Kalam,cursive}
+.g{margin-bottom:14px}
+.g h2{font-size:23px;font-weight:700;display:inline-block;border-bottom:3px solid var(--c);margin-bottom:6px}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 2px}
+.g h2+.row,.g h2+div .row:first-child{border-top:0}
+.dot{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--c);display:grid;place-items:center;color:transparent;font-size:17px;font-weight:700;transition:.15s}
+.on .dot{background:var(--c);color:#fff}
+.txt{flex:1;min-width:0}
+.nm{font-weight:600}.on .nm{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--c)}
+.note{font-size:13px;color:var(--mut)}
+.cnt{display:flex;align-items:center;gap:6px}
+.cb{width:36px;height:36px;border-radius:50%;border:2px solid var(--c);background:none;font-size:20px;line-height:1}
+.cb.p{background:var(--c);color:#fff}
+.cv{min-width:46px;text-align:center;font:700 20px Kalam,cursive}
+.cv.ok{color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 4px;border-top:1px solid var(--line)}
+.chip{border:2px solid var(--c);background:none;border-radius:999px;padding:6px 14px;font-weight:600}
+.chip.on{background:var(--c);color:#fff}
+.wk{display:grid;grid-template-columns:96px repeat(7,1fr);gap:4px 3px;align-items:center;font-size:12px}
+.wk .h{border:0;background:none;color:var(--mut);text-align:center;padding:2px 0;font-weight:700}
+.wk .h.cur{color:var(--ink);text-decoration:underline}
+.wk .l{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk i{justify-self:center;width:15px;height:15px;border-radius:50%;border:2px solid var(--line);display:block}
+.wk i.part{border-color:var(--c);opacity:.6}.wk i.full{background:var(--c);border-color:var(--c)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--panel);border:2px solid var(--act);padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;font:700 18px Kalam,cursive;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{text-align:center;color:var(--mut);font-size:13px}
+.foot button{background:none;border:0;color:var(--mut);text-decoration:underline;margin:0 6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1>The Serpent's Habit Board</h1><p>Build your days. Earn your progress.</p></header>
 <main>
-  <section class="panel active" id="routinePanel"><iframe title="The Serpent's Routine" src="routine/index.html"></iframe></section>
-  <section class="panel" id="habitPanel"><iframe title="Habit Board" src="habit/index.html"></iframe></section>
+  <div class="board">
+    <p class="motto">What happens in school stays in school. Get it out of your head.</p>
+  </div>
+  <div class="board" id="app"></div>
+  <div class="board"><h2 class="hw" style="font-size:23px;margin-bottom:8px">This week</h2><div class="wk" id="wk"></div></div>
+  <p class="foot"><button id="theme">Switch theme</button><button id="reset">Clear all data</button></p>
 </main>
-<nav aria-label="App sections">
-  <button id="routineTab" aria-selected="true"><span>🐍</span>Routine</button>
-  <button id="habitTab" aria-selected="false"><span>✓</span>Habits</button>
-</nav>
+<div class="toast" id="toast"></div>
 <script>
 (function(){
- const routineTab=document.getElementById('routineTab');
- const habitTab=document.getElementById('habitTab');
- const routinePanel=document.getElementById('routinePanel');
- const habitPanel=document.getElementById('habitPanel');
- function show(which){
-  const routine=which==='routine';
-  routinePanel.classList.toggle('active',routine);
-  habitPanel.classList.toggle('active',!routine);
-  routineTab.setAttribute('aria-selected',String(routine));
-  habitTab.setAttribute('aria-selected',String(!routine));
- }
- routineTab.addEventListener('click',()=>show('routine'));
- habitTab.addEventListener('click',()=>show('habit'));
+var KEY='habit-board-v1',$=function(i){return document.getElementById(i)};
+var G=[['med','Medication, every day'],['act','Physical activity'],['str','Stress'],['soc','Social connection'],['slp','Sleep'],['diet','Diet']];
+var H=[
+ {id:'inh',g:'med',s:'Inhaler',n:'Inhaler',note:'Twice a day: 2 puffs, 10 breaths each',t:2,max:2},
+ {id:'vitd',g:'med',s:'Vitamin D',n:'Vitamin D tablet',note:'Once, with water',t:1},
+ {id:'move',g:'act',s:'Activity',n:'1 hour of moderate-to-vigorous activity',note:'Every day',t:1},
+ {id:'scr',g:'str',s:'Screens',n:'Screen time outside school under 2–3 hours',t:1},
+ {id:'off',g:'str',s:'Screens off',n:'Stop screens 1 hour before bed',t:1},
+ {id:'2020',g:'str',s:'20-20-20',n:'Used the 20-20-20 rule',note:'Every 20 min, look at something 20 ft away for 20 seconds',t:1},
+ {id:'soc',g:'soc',s:'Social',n:'Social connection',soc:1},
+ {id:'sleep',g:'slp',s:'Sleep',n:'7–9 hours of sleep',note:'Tick it for last night',t:1},
+ {id:'water',g:'diet',s:'Water',n:'Water',note:'6–8 cups or glasses',t:6,max:8},
+ {id:'fv',g:'diet',s:'Fruit and veg',n:'Fruit or veg',note:'5 portions',t:5,max:8},
+ {id:'carb',g:'diet',s:'Carbs',n:'Carbs',note:'Rice, pasta, oats, potatoes',t:1},
+ {id:'prot',g:'diet',s:'Protein',n:'Protein',note:'Fish, eggs, nuts',t:1},
+ {id:'dairy',g:'diet',s:'Dairy',n:'Dairy',note:'Milk, yoghurt, cheese',t:1}
+];
+var SOC=['Karate','Church','School','Kumon and library'];
+var S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.days)S={days:{}};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function dk(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function off(n){var d=new Date();d.setDate(d.getDate()-n);return d}
+var today=dk(new Date()),cur=today;
+function D(k){return S.days[k]||(S.days[k]={v:{},soc:[]})}
+function cnt(k,h){return (S.days[k]&&S.days[k].v[h.id])||0}
+function done(k,h){var d=S.days[k];if(!d)return false;return h.soc?d.soc.length>0:(d.v[h.id]||0)>=h.t}
+function part(k,h){var d=S.days[k];if(!d)return false;return h.soc?false:(d.v[h.id]||0)>0}
+function pct(k){var n=0;H.forEach(function(h){if(done(k,h))n++});return n/H.length}
+function streak(){var n=0,i=pct(today)>=0.8?0:1;for(;i<400;i++){if(pct(dk(off(i)))>=0.8)n++;else break}return n}
+function dstr(k){var p=k.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);return d}
+function label(k){if(k===today)return 'Today';var y=dk(off(1));var d=dstr(k);return (k===y?'Yesterday, ':'')+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}
+var tt;function toast(m){var t=$('toast');t.textContent=m;t.className='toast on';clearTimeout(tt);tt=setTimeout(function(){t.className='toast'},2400)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function render(){
+ var p=pct(cur),nd=0;H.forEach(function(h){if(done(cur,h))nd++});
+ var best=0;
+ var h='<div class="top"><div class="ring"><svg viewBox="0 0 100 100"><circle class="b" cx="50" cy="50" r="45"/><circle class="f" cx="50" cy="50" r="45" stroke-dasharray="282.74" stroke-dashoffset="'+(282.74*(1-p))+'"/></svg><div class="p">'+Math.round(p*100)+'%</div></div>'
+ +'<div class="m"><h1>'+label(cur)+'</h1><div class="sub">'+nd+' of '+H.length+' habits done</div><div class="nav"><button class="nb" data-a="prev" aria-label="Previous day">‹</button><button class="nb" data-a="next" aria-label="Next day"'+(cur===today?' disabled':'')+'>›</button></div></div></div>'
+ +'<div class="stats"><div class="stat"><b>'+streak()+'</b><span class="sub">Day streak (80% or more)</span></div><div class="stat"><b>'+weekAvg()+'%</b><span class="sub">Last 7 days</span></div></div></div><div class="board" style="margin:14px 0 0;border:0;padding:0">';
+ G.forEach(function(g){
+  var c='var(--'+g[0]+')';
+  h+='<div class="g" style="--c:'+c+'"><h2>'+g[1]+'</h2>';
+  H.filter(function(x){return x.g===g[0]}).forEach(function(x){
+   var on=done(cur,x);
+   if(x.soc){
+    var sel=D(cur).soc;
+    h+='<div class="row'+(on?' on':'')+'" style="cursor:default"><span class="dot">✓</span><div class="txt"><div class="nm">Did something social today</div><div class="note">Tick whatever you did</div></div></div><div class="chips">'+SOC.map(function(s){return '<button class="chip'+(sel.indexOf(s)>-1?' on':'')+'" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join('')+'</div>';
+   }else if(x.max){
+    var v=cnt(cur,x);
+    h+='<div class="row'+(on?' on':'')+'"><span class="dot">✓</span><div class="txt"><div class="nm">'+esc(x.n)+'</div><div class="note">'+esc(x.note)+'</div></div><div class="cnt"><button class="cb" data-m="'+x.id+'" aria-label="Remove one '+esc(x.n)+'">−</button><span class="cv'+(on?' ok':'')+'">'+v+'/'+(x.max===x.t?x.t:x.t+'+')+'</span><button class="cb p" data-p="'+x.id+'" aria-label="Add one '+esc(x.n)+'">+</button></div></div>';
+   }else{
+    h+='<button class="row'+(on?' on':'')+'" data-t="'+x.id+'" aria-pressed="'+on+'"><span class="dot">✓</span><div class="txt"><div class="nm">'+esc(x.n)+'</div>'+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+'</div></button>';
+   }
+  });
+  h+='</div>';
+ });
+ h+='</div>';
+ $('app').innerHTML=h;
+ var w='<span></span>';var days=[];for(var i=6;i>=0;i--)days.push(dk(off(i)));
+ days.forEach(function(k){w+='<button class="h'+(k===cur?' cur':'')+'" data-d="'+k+'">'+dstr(k).toLocaleDateString('en-GB',{weekday:'narrow'})+'</button>'});
+ H.forEach(function(x){w+='<span class="l">'+esc(x.s)+'</span>';days.forEach(function(k){w+='<i style="--c:var(--'+x.g+')" class="'+(done(k,x)?'full':part(k,x)?'part':'')+'"></i>'})});
+ $('wk').innerHTML=w;save();
+}
+function weekAvg(){var s=0;for(var i=0;i<7;i++)s+=pct(dk(off(i)));return Math.round(s/7*100)}
+function after(before){if(before<1&&pct(cur)>=1)toast('Full board. Wipe it clean!')}
+function hb(id){return H.find(function(x){return x.id===id})}
+document.addEventListener('click',function(e){
+ var el=e.target.closest('[data-a],[data-t],[data-p],[data-m],[data-s],[data-d]');if(!el)return;
+ var b=pct(cur),d=D(cur);
+ if(el.dataset.a==='prev'){var x=dstr(cur);x.setDate(x.getDate()-1);cur=dk(x);render();return}
+ if(el.dataset.a==='next'){var y=dstr(cur);y.setDate(y.getDate()+1);cur=dk(y);if(cur>today)cur=today;render();return}
+ if(el.dataset.d){cur=el.dataset.d;render();return}
+ if(el.dataset.t){var h=hb(el.dataset.t);d.v[h.id]=d.v[h.id]?0:1}
+ if(el.dataset.p){var hp=hb(el.dataset.p);d.v[hp.id]=Math.min(hp.max,(d.v[hp.id]||0)+1)}
+ if(el.dataset.m){var hm=hb(el.dataset.m);d.v[hm.id]=Math.max(0,(d.v[hm.id]||0)-1)}
+ if(el.dataset.s){var i=d.soc.indexOf(el.dataset.s);if(i>-1)d.soc.splice(i,1);else d.soc.push(el.dataset.s)}
+ render();after(b);
+});
+$('reset').addEventListener('click',function(){if(confirm('Clear all your habit data?')){S={days:{}};render()}});
+$('theme').addEventListener('click',function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'});
+render();
 })();
 </script>
-<script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
-</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>

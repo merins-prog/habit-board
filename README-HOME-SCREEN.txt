@@ -1,29 +1,31 @@
-THE SERPENT'S HABIT BOARD — COMBINED APP
+MY HABIT BOARD — HOME SCREEN APP
 
-This package combines the original Habit Board and The Serpent's Routine
-into one installable Progressive Web App.
+Your app is already configured as a Progressive Web App (PWA).
+To put it on your phone's Home Screen, first publish these files to a secure
+HTTPS website. Do not open index.html directly from the ZIP.
 
-UPLOAD INSTRUCTIONS (GitHub Pages)
-1. Extract this ZIP on your iPhone using the Files app.
-2. In Safari, open your existing public repository:
-   https://github.com/merins-prog/habit-board
-3. Upload ALL files and folders from this extracted package to the repository root.
-   Choose to replace existing files when GitHub asks. Keep the repository's README.
-   Important: upload the folders named "habit" and "routine" as folders, including
-   all files inside each folder. Do not upload the ZIP itself.
-4. Commit the changes to the main branch.
-5. Wait for GitHub Pages to finish publishing.
-6. Open https://merins-prog.github.io/habit-board/ in Safari.
-7. If you previously added the old app to your Home Screen, remove that old icon
-   and use Safari Share > Add to Home Screen again to install the combined app.
+EASIEST OPTION: NETLIFY DROP
+1. On a computer, unzip this folder.
+2. Open https://app.netlify.com/drop
+3. Sign in or create a free Netlify account if prompted.
+4. Drag the unzipped folder (the folder containing index.html) onto the page.
+5. Wait for Netlify to publish it, then copy the HTTPS website address.
 
-APP SECTIONS
-- Routine: the original Serpent's Routine, with its timer, editable steps,
-  house points, levels, streak and 14-day activity view.
-- Habits: the original Habit Board with its 7-day grid and daily tracking,
-  restyled with the Serpent dark-green palette.
+INSTALL ON IPHONE / IPAD
+1. Open the published HTTPS address in Safari.
+2. Tap the Share button.
+3. Choose "Add to Home Screen".
+4. Tap "Add". Open the new Habits icon from your Home Screen.
 
-DATA
-The two original apps keep their separate local-storage keys, so their saved
-progress is not merged or overwritten. Data is stored locally in the browser
-on this device; there is no account sync.
+INSTALL ON ANDROID
+1. Open the published HTTPS address in Chrome.
+2. Tap the three-dot menu.
+3. Choose "Install app" or "Add to Home screen".
+4. Follow the prompts.
+
+NOTES
+- Keep the published website online; the Home Screen icon opens that address.
+- The app stores habit data in the browser's local storage on that device.
+- Clearing browser/site data may erase saved habit progress.
+- The app can cache its files for offline use after it has loaded successfully online.
+- This package does not include an account or cloud sync between devices.
