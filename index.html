@@ -3,260 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04140f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Serpent">
+<meta name="apple-mobile-web-app-title" content="Serpent Board">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<title>The Serpent’s Routine</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<title>The Serpent's Habit Board</title>
 <style>
-:root{--bg:#edf3ef;--panel:#fbfdfc;--ink:#0e2a20;--mut:#52695f;--acc:#0f7a53;--on:#fff;--silver:#8c9aa0;--line:#c5d3cb;--rose:#c0566f;--glow:rgba(15,122,83,.12);
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04140f;--panel:#0a241b;--ink:#e8f1ec;--mut:#8fb0a2;--acc:#2fc58a;--on:#04140f;--silver:#c9d4d8;--line:#1a4a39;--rose:#f0a6b8;--glow:rgba(47,197,138,.18)}}
-:root[data-theme="dark"]{--bg:#04140f;--panel:#0a241b;--ink:#e8f1ec;--mut:#8fb0a2;--acc:#2fc58a;--on:#04140f;--silver:#c9d4d8;--line:#1a4a39;--rose:#f0a6b8;--glow:rgba(47,197,138,.18)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{color-scheme:dark;--bg:#04140f;--panel:#0a241b;--ink:#e8f1ec;--mut:#8fb0a2;--line:#1a4a39;--acc:#2fc58a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Jost,system-ui,sans-serif}
-h1,h2,.serif{font-family:'Cormorant Garamond',Georgia,serif;margin:0}
-main{max-width:620px;margin:0 auto;padding:18px 14px 60px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 6px 28px var(--glow)}
-.hero{display:flex;gap:14px;align-items:center}
-.crest{flex:none;width:76px;height:76px;border-radius:50%;border:1.5px solid var(--silver);display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,var(--glow),transparent 70%)}
-.crest svg{width:52px;height:52px}
-.hero .meta{flex:1;min-width:0}
-.hero h1{font-size:30px;font-weight:700;line-height:1.05}
-.sub{color:var(--mut);font-size:14px}
-.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0 4px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--silver));transition:width .5s}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{border:1px solid var(--line);border-radius:12px;padding:8px 12px}
-.stat b{display:block;font:700 28px 'Cormorant Garamond',serif}
-.stat span{color:var(--mut);font-size:13px}
-.head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px}
-.head h2{font-size:25px;font-weight:700}
-button,select,input{font:inherit;color:var(--ink)}
-button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.btn{background:var(--acc);color:var(--on);border:0;border-radius:999px;padding:11px 22px;font-weight:600;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.big{width:100%;padding:16px;font-size:19px;letter-spacing:.02em}
-.t{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
-.t:first-of-type{border-top:0}
-.t .n{flex:1;min-width:0;font-weight:500;overflow-wrap:anywhere}
-.t input[type=number]{width:62px}
-input[type=text],input[type=number]{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.ic{background:none;border:0;color:var(--mut);cursor:pointer;font-size:17px;padding:4px 6px}
-form{display:grid;grid-template-columns:1fr auto auto;gap:8px}
-.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
-.heat div{aspect-ratio:1;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
-.heat b{position:absolute;inset:0;background:var(--acc)}
-.warn{border-color:var(--rose);color:var(--rose)}
-.run{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px))}
-.run[hidden]{display:none}
-.rw{max-width:520px;margin:0 auto;text-align:center}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;text-align:left}
-.tot{font-weight:600}
-.tot.over{color:var(--rose)}
-.rwn{font:700 36px/1.1 'Cormorant Garamond',serif;margin:6px 0 14px;overflow-wrap:anywhere}
-.ring{position:relative;width:min(70vw,280px);aspect-ratio:1;margin:0 auto 16px}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:9}
-.ring .bg{stroke:var(--line)}
-.ring .fg{stroke:var(--acc);stroke-linecap:round;transition:stroke .3s}
-.ring.over .fg{stroke:var(--rose)}
-.ring .c{position:absolute;inset:0;display:grid;place-content:center}
-.big-t{font:700 64px/1 'Cormorant Garamond',serif;font-variant-numeric:tabular-nums}
-.ring.over .big-t{color:var(--rose)}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
-.acts .btn.big{grid-column:1/-1}
-.up{text-align:left;margin-top:18px}
-.up div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);color:var(--mut)}
-.up .now{color:var(--ink);font-weight:600}
-.up .dn{text-decoration:line-through;opacity:.6}
-.res div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);text-align:left}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--panel);border:1px solid var(--acc);padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:30;font-weight:600;text-align:center}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.foot{text-align:center;color:var(--mut);font-size:13px}
-.foot button{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;margin:0 6px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--ink);font-family:Jost,system-ui,sans-serif}
+body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+header{padding:12px 18px 8px;text-align:center;border-bottom:1px solid var(--line);background:var(--bg)}
+h1{font:700 27px/1.1 'Cormorant Garamond',Georgia,serif;margin:0}
+header p{margin:3px 0 0;color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+main{flex:1;min-height:0;position:relative}
+.panel{position:absolute;inset:0;display:none}
+.panel.active{display:block}
+iframe{width:100%;height:100%;border:0;background:var(--bg)}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#071b14;border-top:1px solid var(--line)}
+nav button{border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--mut);padding:10px 8px;font:600 15px Jost,system-ui,sans-serif}
+nav button[aria-selected="true"]{background:#103b2b;border-color:var(--acc);color:#e8f1ec}
+nav span{display:block;font-size:19px;line-height:1.1;margin-bottom:2px}
 </style>
 </head>
 <body>
+<header><h1>The Serpent's Habit Board</h1><p>Build your days. Earn your progress.</p></header>
 <main>
-  <section class="card hero">
-    <div class="crest"><svg viewBox="0 0 80 80" fill="none" stroke="var(--silver)" stroke-width="5" stroke-linecap="round"><path d="M54 14C22 14 20 38 40 41S62 62 26 68"/><circle cx="56" cy="13" r="4" fill="var(--acc)" stroke="none"/></svg></div>
-    <div class="meta">
-      <h1 id="title">First Year</h1>
-      <div class="sub">Level <span id="lvl">1</span></div>
-      <div class="bar"><i id="xpbar"></i></div>
-      <div class="sub" id="xptxt"></div>
-    </div>
-  </section>
-
-  <section class="card warn" id="penalty" hidden></section>
-
-  <section class="card">
-    <div class="stats">
-      <div class="stat"><b id="streak">0</b><span>Day streak</span></div>
-      <div class="stat"><b id="today">0/0</b><span>Done today</span></div>
-      <div class="stat"><b id="allpts">0</b><span>House points</span></div>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="head"><h2>Today’s routine</h2><span class="sub" id="total"></span></div>
-    <div id="list"></div>
-    <div style="margin-top:12px"><button class="btn big" id="start">Begin routine</button></div>
-    <p class="sub" id="eta" style="text-align:center;margin:8px 0 0"></p>
-  </section>
-
-  <section class="card">
-    <div class="head"><h2>Add a step</h2></div>
-    <form id="add">
-      <input type="text" id="nm" placeholder="e.g. Skincare" maxlength="50" required aria-label="Step name">
-      <input type="number" id="mn" value="10" min="1" max="180" aria-label="Minutes" style="width:70px">
-      <button class="btn" type="submit">Add</button>
-    </form>
-  </section>
-
-  <section class="card">
-    <div class="head"><h2>Last 14 days</h2><span class="sub">Fuller means more steps done</span></div>
-    <div class="heat" id="heat"></div>
-  </section>
-
-  <p class="foot"><button id="theme">Switch theme</button><button id="reset">Reset everything</button></p>
+  <section class="panel active" id="routinePanel"><iframe title="The Serpent's Routine" src="routine/index.html"></iframe></section>
+  <section class="panel" id="habitPanel"><iframe title="Habit Board" src="habit/index.html"></iframe></section>
 </main>
-
-<section class="run" id="run" hidden><div class="rw" id="rw"></div></section>
-<div class="toast" id="toast"></div>
-
+<nav aria-label="App sections">
+  <button id="routineTab" aria-selected="true"><span>🐍</span>Routine</button>
+  <button id="habitTab" aria-selected="false"><span>✓</span>Habits</button>
+</nav>
 <script>
 (function(){
-var KEY='serpent-routine-v1';
-var $=function(i){return document.getElementById(i)};
-function dk(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function dayOff(n){var d=new Date();d.setDate(d.getDate()-n);return dk(d)}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var defaults=[
- {id:1,name:'Make your bed',min:3},
- {id:2,name:'Water and a stretch',min:5},
- {id:3,name:'Skincare',min:10},
- {id:4,name:'Move your body',min:20},
- {id:5,name:'Breakfast',min:15},
- {id:6,name:'Plan your day',min:5}
-];
-var S;
-function load(){try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
- if(!S||!S.tasks)S={tasks:defaults.slice(),log:{},pts:0,nid:100}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-load();
-
-var YEARS=['First Year','Second Year','Third Year','Fourth Year','Fifth Year','Sixth Year','Seventh Year'];
-function lvlInfo(p){var l=1,need=100;while(p>=need){p-=need;l++;need=100+(l-1)*50}return{l:l,cur:p,need:need}}
-function titleOf(l){return l>=15?'Heiress of Slytherin':l>=10?'Head Girl':l>=8?'Prefect':YEARS[l-1]}
-function fm(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function hm(m){return m>=60?Math.floor(m/60)+'h '+(m%60?m%60+'m':''):m+'m'}
-function cleared(k){var d=S.log[k];return !!d&&d.total>0&&d.done.length>=d.total}
-function streak(){var n=0,i=cleared(dk())?0:1;for(;i<400;i++){if(cleared(dayOff(i)))n++;else break}return n}
-var tt;function toast(m){var t=$('toast');t.textContent=m;t.className='toast on';clearTimeout(tt);tt=setTimeout(function(){t.className='toast'},2400)}
-function totalMin(){return S.tasks.reduce(function(a,t){return a+t.min},0)}
-
-function render(){
- var k=dk(),d=S.log[k]||{done:[],total:S.tasks.length};
- var li=lvlInfo(S.pts);
- $('title').textContent=titleOf(li.l);$('lvl').textContent=li.l;
- $('xpbar').style.width=(li.cur/li.need*100)+'%';
- $('xptxt').textContent=li.cur+' / '+li.need+' points to level '+(li.l+1);
- $('streak').textContent=streak();
- $('today').textContent=Math.min(d.done.length,S.tasks.length)+'/'+S.tasks.length;
- $('allpts').textContent=S.pts;
- $('total').textContent=hm(totalMin())+' in total';
- var tm=totalMin(),e=new Date(Date.now()+tm*60000);
- $('eta').textContent=S.tasks.length?'Start now and you’re finished by '+e.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'Add a step to begin.';
- $('start').disabled=!S.tasks.length;
- $('list').innerHTML=S.tasks.length?S.tasks.map(function(t,i){
-  return '<div class="t"><span class="n">'+esc(t.name)+'</span><input type="number" min="1" max="180" value="'+t.min+'" data-m="'+t.id+'" aria-label="Minutes for '+esc(t.name)+'"><span class="sub">min</span><button class="ic" data-u="'+i+'" aria-label="Move up">↑</button><button class="ic" data-d="'+i+'" aria-label="Move down">↓</button><button class="ic" data-x="'+t.id+'" aria-label="Delete">×</button></div>'}).join('')
-  :'<p class="sub">No steps yet. Add your first one below.</p>';
- var y=dayOff(1),pen=$('penalty');
- if(S.log[y]&&!cleared(y)&&!cleared(k)){pen.hidden=false;pen.innerHTML='Yesterday’s routine wasn’t finished, so the streak broke. A Slytherin finishes what she starts.'}else pen.hidden=true;
- var h='';for(var i=13;i>=0;i--){var l=S.log[dayOff(i)],p=l&&l.total?Math.min(1,l.done.length/l.total):0;h+='<div title="'+dayOff(i)+'"><b style="opacity:'+(p?0.25+0.75*p:0)+'"></b></div>'}
- $('heat').innerHTML=h;save();
-}
-
-$('list').addEventListener('click',function(e){
- var u=e.target.closest('[data-u]'),d=e.target.closest('[data-d]'),x=e.target.closest('[data-x]');
- if(u){var i=+u.dataset.u;if(i>0){var a=S.tasks;var t=a[i];a[i]=a[i-1];a[i-1]=t;render()}}
- if(d){var j=+d.dataset.d;if(j<S.tasks.length-1){var b=S.tasks;var t2=b[j];b[j]=b[j+1];b[j+1]=t2;render()}}
- if(x){var id=+x.dataset.x;S.tasks=S.tasks.filter(function(a){return a.id!==id});render()}
-});
-$('list').addEventListener('change',function(e){var m=e.target.dataset.m;if(m){var t=S.tasks.find(function(a){return a.id===+m});t.min=Math.max(1,Math.min(180,parseInt(e.target.value)||1));render()}});
-$('add').addEventListener('submit',function(e){e.preventDefault();
- S.tasks.push({id:S.nid++,name:$('nm').value.trim(),min:Math.max(1,Math.min(180,parseInt($('mn').value)||5))});$('nm').value='';render()});
-
-/* ---------- Runner ---------- */
-var R=null,iv=null,wl=null,ac=null;
-function beep(f,n){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();for(var i=0;i<n;i++){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);var t=ac.currentTime+i*0.25;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.2,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.2);o.start(t);o.stop(t+0.22)}}catch(e){}}
-function now(){return R.paused?R.pausedAt:Date.now()}
-
-function startRun(){
- var n=Date.now();R={i:0,start:n,t0:n,paused:false,pausedAt:0,beeped:false,res:[],tasks:S.tasks.slice(),budget:totalMin()*60};
- try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){wl=l}).catch(function(){})}catch(e){}
- beep(660,1);$('run').hidden=false;drawRun();iv=setInterval(tick,250);tick();
-}
-function drawRun(){
- var t=R.tasks[R.i];
- var up=R.tasks.map(function(a,i){return '<div class="'+(i<R.i?'dn':i===R.i?'now':'')+'"><span>'+esc(a.name)+'</span><span>'+a.min+' min</span></div>'}).join('');
- $('rw').innerHTML='<div class="top"><div><div class="sub">Step '+(R.i+1)+' of '+R.tasks.length+'</div><div class="tot" id="tot"></div></div><button class="btn ghost" id="quit">Stop</button></div>'
- +'<div class="rwn">'+esc(t.name)+'</div>'
- +'<div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" id="fg" cx="50" cy="50" r="45" stroke-dasharray="282.74" stroke-dashoffset="0"/></svg><div class="c"><div class="big-t" id="bt"></div><div class="sub" id="bl"></div></div></div>'
- +'<div class="acts"><button class="btn big" id="done">'+(R.i===R.tasks.length-1?'Finish routine':'Done, next step')+'</button><button class="btn ghost" id="pause">Pause</button><button class="btn ghost" id="skip">Skip</button></div>'
- +'<div class="up">'+up+'</div>';
- $('done').onclick=function(){nextStep(false)};$('skip').onclick=function(){nextStep(true)};
- $('pause').onclick=function(){if(R.paused){var d=Date.now()-R.pausedAt;R.start+=d;R.t0+=d;R.paused=false;$('pause').textContent='Pause'}else{R.paused=true;R.pausedAt=Date.now();$('pause').textContent='Resume'}};
- $('quit').onclick=function(){if(confirm('Stop the routine? Steps you finished are saved.')){finish(true)}};
-}
-function tick(){
- if(!R)return;var n=now(),t=R.tasks[R.i],pl=t.min*60,el=(n-R.start)/1000,left=pl-el;
- var ring=$('ring');if(!ring)return;
- if(left>=0){$('bt').textContent=fm(Math.ceil(left));$('bl').textContent='remaining';ring.className='ring';$('fg').style.strokeDashoffset=282.74*(1-Math.max(0,left/pl))}
- else{$('bt').textContent='+'+fm(-left);$('bl').textContent='overtime';ring.className='ring over';$('fg').style.strokeDashoffset=0;if(!R.beeped){R.beeped=true;beep(440,3)}}
- var tl=R.budget-(n-R.t0)/1000,tot=$('tot');
- tot.textContent=tl>=0?fm(tl)+' left overall':'Over by '+fm(-tl);tot.className='tot'+(tl<0?' over':'');
-}
-function nextStep(skip){
- var n=now(),t=R.tasks[R.i];R.res.push({id:t.id,name:t.name,pl:t.min*60,ac:(n-R.start)/1000,skip:skip});
- if(R.i<R.tasks.length-1){R.i++;R.start=Date.now();if(R.paused){R.pausedAt=R.start}R.beeped=false;drawRun();tick()}
- else finish(false);
-}
-function finish(early){
- clearInterval(iv);iv=null;try{if(wl)wl.release()}catch(e){}
- var k=dk(),L=S.log[k]||(S.log[k]={done:[],total:S.tasks.length});L.total=S.tasks.length;
- var gain=0,over=0,rows='';
- R.res.forEach(function(r){var t=R.tasks.find(function(a){return a.id===r.id});var base=Math.max(5,t.min),late=r.ac>r.pl;
-  var diff=r.ac-r.pl;
-  if(!r.skip){over+=Math.max(0,diff);if(L.done.indexOf(r.id)<0){L.done.push(r.id);gain+=late?Math.round(base/2):base}}
-  rows+='<div><span>'+esc(r.name)+'</span><span>'+(r.skip?'skipped':late?'+'+fm(diff)+' over':'on time')+'</span></div>'});
- var all=!early&&R.res.every(function(r){return !r.skip});
- if(all&&!L.bonus){gain+=20;L.bonus=1}
- var before=lvlInfo(S.pts).l;S.pts+=gain;var after=lvlInfo(S.pts).l;
- var used=Math.round((now()-R.t0)/1000),bud=R.budget;
- $('rw').innerHTML='<div class="rwn" style="margin-top:30px">'+(all?'Routine complete':early?'Routine stopped':'Routine finished')+'</div>'
- +'<p class="serif" style="font-size:44px;font-weight:700;margin:0">+'+gain+' house points</p>'
- +'<p class="sub">'+(after>before?'You are now a '+titleOf(after)+'. ':'')+'Time used '+fm(used)+' of '+fm(bud)+(used>bud?' (over budget)':'')+'. Overtime in steps: '+fm(over)+'.'+(all?' Full-clear bonus included.':'')+'</p>'
- +'<div class="res" style="margin:16px 0">'+rows+'</div><button class="btn big" id="close">Back to the common room</button>';
- $('close').onclick=function(){$('run').hidden=true;R=null;render()};
- save();
-}
-$('start').addEventListener('click',startRun);
-
-$('reset').addEventListener('click',function(){if(confirm('Reset all progress and steps?')){try{localStorage.removeItem(KEY)}catch(e){}S=null;load();render()}});
-$('theme').addEventListener('click',function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'});
-render();
+ const routineTab=document.getElementById('routineTab');
+ const habitTab=document.getElementById('habitTab');
+ const routinePanel=document.getElementById('routinePanel');
+ const habitPanel=document.getElementById('habitPanel');
+ function show(which){
+  const routine=which==='routine';
+  routinePanel.classList.toggle('active',routine);
+  habitPanel.classList.toggle('active',!routine);
+  routineTab.setAttribute('aria-selected',String(routine));
+  habitTab.setAttribute('aria-selected',String(!routine));
+ }
+ routineTab.addEventListener('click',()=>show('routine'));
+ habitTab.addEventListener('click',()=>show('habit'));
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
 </body>
 </html>
